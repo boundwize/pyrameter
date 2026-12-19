@@ -8,10 +8,8 @@ use Boundwize\Pyrameter\Analysis\TestCollector;
 use Boundwize\Pyrameter\Config\PyrameterConfig;
 use Boundwize\Pyrameter\Event\FailOnTargetViolationSubscriber;
 use Boundwize\Pyrameter\TestKind;
-use Boundwize\Pyrameter\Tests\Fixtures\TelemetryInfoFactory;
+use Boundwize\Pyrameter\Tests\Fixtures\ApplicationFinishedFactory;
 use Boundwize\Pyrameter\ValueObject\TestRecord;
-use PHPUnit\Event\Application\Finished;
-use PHPUnit\Event\Telemetry\Info;
 use PHPUnit\Framework\TestCase;
 
 final class FailOnTargetViolationSubscriberTest extends TestCase
@@ -33,7 +31,7 @@ final class FailOnTargetViolationSubscriberTest extends TestCase
             },
         );
 
-        $failOnTargetViolationSubscriber->notify(new Finished($this->telemetryInfo(), 0));
+        $failOnTargetViolationSubscriber->notify(ApplicationFinishedFactory::create(0));
 
         $this->assertNull($exitStatus);
     }
@@ -54,7 +52,7 @@ final class FailOnTargetViolationSubscriberTest extends TestCase
             },
         );
 
-        $failOnTargetViolationSubscriber->notify(new Finished($this->telemetryInfo(), 0));
+        $failOnTargetViolationSubscriber->notify(ApplicationFinishedFactory::create(0));
 
         $this->assertNull($exitStatus);
     }
@@ -78,7 +76,7 @@ final class FailOnTargetViolationSubscriberTest extends TestCase
 
         $this->expectOutputRegex('/Pyrameter target shape violated\./');
 
-        $failOnTargetViolationSubscriber->notify(new Finished($this->telemetryInfo(), 0));
+        $failOnTargetViolationSubscriber->notify(ApplicationFinishedFactory::create(0));
 
         $this->assertSame(1, $exitStatus);
     }
@@ -102,13 +100,8 @@ final class FailOnTargetViolationSubscriberTest extends TestCase
 
         $this->expectOutputRegex('/Pyrameter target shape violated\./');
 
-        $failOnTargetViolationSubscriber->notify(new Finished($this->telemetryInfo(), 1));
+        $failOnTargetViolationSubscriber->notify(ApplicationFinishedFactory::create(1));
 
         $this->assertNull($exitStatus);
-    }
-
-    private function telemetryInfo(): Info
-    {
-        return TelemetryInfoFactory::create();
     }
 }
