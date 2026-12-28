@@ -11,6 +11,8 @@ use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PhpParser\ParserFactory;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 use function array_values;
@@ -204,7 +206,7 @@ PHP);
         }
         PHP_WRAP);
 
-        $this->assertSame(['class:PHPUnit\Framework\MockObject\MockObject'], $usages);
+        $this->assertSame(['class:' . MockObject::class], $usages);
     }
 
     public function testItIgnoresMockResultCompositeTypesWithoutAMockCreationCall(): void
@@ -227,8 +229,8 @@ PHP);
         sort($usages);
 
         $this->assertSame([
-            'class:PHPUnit\Framework\MockObject\MockObject',
-            'class:PHPUnit\Framework\MockObject\Stub',
+            'class:' . MockObject::class,
+            'class:' . Stub::class,
         ], $usages);
     }
 
