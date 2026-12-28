@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Boundwize\Pyrameter\Tests\Detection;
 
-use PHPUnit\Framework\MockObject\MockObject;
-use PHPUnit\Framework\MockObject\Stub;
 use Boundwize\Pyrameter\Detection\ConsumedUsageExtractor;
 use Boundwize\Pyrameter\Detection\ConsumedUsageVisitor;
 use PhpParser\Node\Expr\ClassConstFetch;
@@ -13,6 +11,8 @@ use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Identifier;
 use PhpParser\Node\Name;
 use PhpParser\ParserFactory;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 
 use function array_values;
