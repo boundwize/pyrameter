@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Boundwize\Pyrameter\Tests\Detection;
 
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
 use Boundwize\Pyrameter\Detection\ConsumedUsageExtractor;
 use Boundwize\Pyrameter\Detection\ConsumedUsageVisitor;
 use PhpParser\Node\Expr\ClassConstFetch;
@@ -204,7 +206,7 @@ PHP);
         }
         PHP_WRAP);
 
-        $this->assertSame(['class:PHPUnit\Framework\MockObject\MockObject'], $usages);
+        $this->assertSame(['class:' . MockObject::class], $usages);
     }
 
     public function testItIgnoresMockResultCompositeTypesWithoutAMockCreationCall(): void
@@ -227,8 +229,8 @@ PHP);
         sort($usages);
 
         $this->assertSame([
-            'class:PHPUnit\Framework\MockObject\MockObject',
-            'class:PHPUnit\Framework\MockObject\Stub',
+            'class:' . MockObject::class,
+            'class:' . Stub::class,
         ], $usages);
     }
 
